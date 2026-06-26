@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Haven Coffee — Every Cup Tells a Story</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --brown: #4E342E;
+    --cream: #F8F5F2;
+    --beige: #D7CCC8;
+    --gold: #C8A165;
+    --gold-light: #e8c990;
+    --text-dark: #2C1A14;
+    --text-mid: #6B4C44;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--cream); color: var(--text-dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(78,52,46,0.97);
+    backdrop-filter: blur(12px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 2.5rem; height: 64px;
+    border-bottom: 1px solid rgba(200,161,101,0.3);
+  }
+  .nav-logo { color: var(--gold); font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .nav-logo span { color: #fff; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--brown); padding: 9px 22px; border-radius: 24px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; }
+  .nav-cta:hover { background: var(--gold-light); transform: scale(1.04); }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 95vh;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80');
+    background-size: cover; background-position: center;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(20,8,4,0.62); }
+  .hero-content { position: relative; z-index: 2; padding: 2rem; max-width: 700px; }
+  .hero-badge {
+    display: inline-block; background: rgba(200,161,101,0.18);
+    border: 1px solid rgba(200,161,101,0.5); color: var(--gold);
+    font-size: 11px; padding: 5px 18px; border-radius: 20px;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; color: #fff; line-height: 1.12; margin-bottom: 1rem; }
+  .hero h1 span { color: var(--gold); }
+  .hero-tagline { font-size: 1.15rem; color: rgba(255,255,255,0.7); font-style: italic; margin-bottom: 2.5rem; letter-spacing: 0.5px; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--brown); padding: 14px 34px; border-radius: 32px; font-size: 15px; font-weight: 700; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 28px rgba(200,161,101,0.4); }
+  .btn-outline { background: transparent; color: #fff; padding: 14px 34px; border-radius: 32px; font-size: 15px; font-weight: 600; border: 2px solid rgba(255,255,255,0.45); cursor: pointer; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.4); font-size: 12px; letter-spacing: 1px; animation: bounce 2s infinite; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+  /* STATS */
+  .stats-bar { background: var(--brown); display: flex; justify-content: center; flex-wrap: wrap; border-bottom: 2px solid var(--gold); }
+  .stat-item { padding: 1.3rem 3rem; text-align: center; border-right: 1px solid rgba(255,255,255,0.1); flex: 1; min-width: 120px; transition: background 0.2s; }
+  .stat-item:last-child { border-right: none; }
+  .stat-item:hover { background: rgba(200,161,101,0.1); }
+  .stat-num { font-size: 1.9rem; font-weight: 800; color: var(--gold); }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 1.2px; margin-top: 3px; }
+
+  /* SECTIONS */
+  section { padding: 5.5rem 1.5rem; }
+  .section-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); font-weight: 700; margin-bottom: 0.5rem; }
+  .section-title { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: var(--brown); margin-bottom: 1rem; }
+  .section-sub { font-size: 1rem; color: var(--text-mid); max-width: 520px; margin: 0 auto; line-height: 1.75; }
+  .text-center { text-align: center; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; max-width: 980px; margin: 3rem auto 0; align-items: center; }
+  .about-img-wrap { position: relative; border-radius: 18px; overflow: hidden; }
+  .about-img { width: 100%; height: 400px; object-fit: cover; display: block; transition: transform 0.5s; }
+  .about-img-wrap:hover .about-img { transform: scale(1.05); }
+  .about-img-badge { position: absolute; bottom: 1.5rem; left: 1.5rem; background: var(--gold); color: var(--brown); padding: 9px 18px; border-radius: 22px; font-size: 13px; font-weight: 700; }
+  .about-text h2 { font-size: 2rem; font-weight: 800; color: var(--brown); margin-bottom: 1rem; line-height: 1.3; }
+  .about-text p { color: var(--text-mid); line-height: 1.85; font-size: 0.97rem; margin-bottom: 1rem; }
+  .perks { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem; }
+  .perk { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--text-dark); font-weight: 500; }
+  .perk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* MENU */
+  .menu-section { background: var(--brown); }
+  .menu-section .section-title { color: var(--cream); }
+  .menu-section .section-sub { color: rgba(248,245,242,0.65); }
+  .menu-tabs { display: flex; gap: 0.5rem; justify-content: center; margin: 2.5rem 0 1.5rem; flex-wrap: wrap; }
+  .tab-btn { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); padding: 10px 24px; border-radius: 26px; font-size: 14px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold); color: var(--brown); border-color: var(--gold); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1px; max-width: 920px; margin: 0 auto; background: rgba(255,255,255,0.07); border-radius: 18px; overflow: hidden; }
+  .menu-item { background: rgba(78,52,46,0.55); padding: 1.6rem; transition: background 0.2s; }
+  .menu-item:hover { background: rgba(200,161,101,0.15); }
+  .menu-item-name { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .menu-item-desc { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 12px; line-height: 1.5; }
+  .menu-item-price { font-size: 16px; font-weight: 800; color: var(--gold); }
+  .menu-panel { display: none; }
+  .menu-panel.active { display: contents; }
+
+  /* GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 210px; gap: 12px; max-width: 980px; margin: 3rem auto 0; }
+  .gallery-grid .g1 { grid-column: span 2; grid-row: span 2; }
+  .g-item { border-radius: 14px; overflow: hidden; position: relative; }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; display: block; }
+  .g-item:hover img { transform: scale(1.08); }
+  .g-overlay { position: absolute; inset: 0; background: rgba(78,52,46,0); transition: background 0.3s; display: flex; align-items: center; justify-content: center; }
+  .g-item:hover .g-overlay { background: rgba(78,52,46,0.45); }
+  .g-overlay-icon { color: #fff; font-size: 30px; opacity: 0; transition: opacity 0.3s; }
+  .g-item:hover .g-overlay-icon { opacity: 1; }
+
+  /* WHY */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; max-width: 920px; margin: 3rem auto 0; }
+  .why-card { background: #fff; border: 1px solid var(--beige); border-radius: 16px; padding: 1.8rem 1.5rem; text-align: center; transition: transform 0.2s, box-shadow 0.2s; }
+  .why-card:hover { transform: translateY(-6px); box-shadow: 0 16px 36px rgba(78,52,46,0.12); }
+  .why-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+  .why-card h3 { font-size: 15px; font-weight: 700; color: var(--brown); margin-bottom: 0.4rem; }
+  .why-card p { font-size: 13px; color: var(--text-mid); line-height: 1.65; }
+
+  /* INFO */
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 820px; margin: 3rem auto 0; }
+  .info-card { background: #fff; border: 1px solid var(--beige); border-radius: 18px; padding: 2rem; }
+  .info-card h3 { font-size: 1rem; font-weight: 700; color: var(--brown); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+  .info-row { display: flex; justify-content: space-between; font-size: 14px; padding: 9px 0; border-bottom: 1px solid #f0ebe8; color: var(--text-mid); }
+  .info-row:last-child { border-bottom: none; }
+  .info-row span:first-child { font-weight: 600; color: var(--text-dark); }
+
+  /* CONTACT */
+  .contact-section { background: var(--brown); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 880px; margin: 3rem auto 0; align-items: start; }
+  .contact-info h3 { color: #fff; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; }
+  .contact-detail { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.75); font-size: 14px; margin-bottom: 1.1rem; }
+  .contact-detail i { color: var(--gold); font-size: 18px; width: 22px; }
+  .contact-form-wrap { background: rgba(255,255,255,0.07); border: 1px solid rgba(200,161,101,0.2); border-radius: 18px; padding: 2rem; }
+  .form-label { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 5px; display: block; }
+  .form-group { margin-bottom: 1rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 12px 15px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.07);
+    color: #fff; font-size: 14px; font-family: inherit; transition: border-color 0.2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+  .form-group textarea { min-height: 90px; resize: none; }
+  .form-submit { width: 100%; background: var(--gold); color: var(--brown); font-weight: 800; font-size: 15px; border: none; padding: 14px; border-radius: 12px; cursor: pointer; transition: all 0.2s; margin-top: 4px; }
+  .form-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+  #form-success { margin-top: 12px; font-size: 14px; color: var(--gold); text-align: center; display: none; }
+
+  /* FOOTER */
+  footer { background: #160c08; color: rgba(255,255,255,0.45); text-align: center; padding: 2.5rem; font-size: 13px; line-height: 2; }
+  footer strong { color: var(--gold); }
+
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 700px) {
+    .about-grid, .info-grid, .contact-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-grid .g1 { grid-column: span 2; grid-row: span 1; }
+    .hero h1 { font-size: 2rem; }
+    .nav-links { display: none; }
+    nav { padding: 0 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">☕ Brew <span>Haven</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Est. in Karachi, Pakistan</div>
+    <h1>☕ Brew <span>Haven</span><br>Coffee</h1>
+    <p class="hero-tagline">"Every Cup Tells a Story."</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+      <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Table</button>
+    </div>
+  </div>
+  <div class="scroll-hint">↓ scroll to explore</div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Cups daily</div></div>
+  <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Menu items</div></div>
+  <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+  <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">Wi-Fi</div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--cream);">
+  <div class="text-center fade-in">
+    <div class="section-tag">Who we are</div>
+    <div class="section-title">A Cozy Corner in Karachi</div>
+    <div class="section-sub">More than just coffee — a place where stories begin, friendships deepen, and great work happens.</div>
+  </div>
+  <div class="about-grid">
+    <div class="about-img-wrap fade-in">
+      <img class="about-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="Cozy café interior">
+      <div class="about-img-badge">☕ Freshly Roasted Daily</div>
+    </div>
+    <div class="about-text fade-in">
+      <p class="section-tag">Our story</p>
+      <h2>Where Every Cup Tells a Story</h2>
+      <p>Brew Haven Coffee is a cozy neighborhood café serving freshly roasted coffee, handcrafted drinks, and homemade pastries. Whether you're catching up with friends or working remotely, Brew Haven is your perfect escape.</p>
+      <p>We believe great coffee is the start of every great story — and we can't wait to be part of yours.</p>
+      <div class="perks">
+        <div class="perk"><div class="perk-dot"></div>Freshly roasted beans sourced with care</div>
+        <div class="perk"><div class="perk-dot"></div>Free high-speed Wi-Fi for remote workers</div>
+        <div class="perk"><div class="perk-dot"></div>Comfortable, cozy seating for every mood</div>
+        <div class="perk"><div class="perk-dot"></div>Friendly baristas who know your name</div>
+        <div class="perk"><div class="perk-dot"></div>Fresh pastries baked every single morning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="text-center fade-in">
+    <div class="section-tag" style="color: var(--gold-light);">What we serve</div>
+    <div class="section-title">Our Featured Menu</div>
+    <div class="section-sub">Handcrafted with love — from the first grind to the last sip.</div>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="switchTab('coffee', this)">☕ Coffee</button>
+    <button class="tab-btn" onclick="switchTab('bakery', this)">🥐 Bakery</button>
+  </div>
+  <div class="menu-grid">
+    <div id="coffee" class="menu-panel active">
+      <div class="menu-item"><div class="menu-item-name">Espresso</div><div class="menu-item-desc">Pure, bold, and unapologetic</div><div class="menu-item-price">Rs. 450</div></div>
+      <div class="menu-item"><div class="menu-item-name">Cappuccino</div><div class="menu-item-desc">Velvety foam, rich espresso</div><div class="menu-item-price">Rs. 650</div></div>
+      <div class="menu-item"><div class="menu-item-name">Latte</div><div class="menu-item-desc">Smooth espresso meets silky milk</div><div class="menu-item-price">Rs. 700</div></div>
+      <div class="menu-item"><div class="menu-item-name">Iced Caramel Latte</div><div class="menu-item-desc">Cool, sweet, and irresistible</div><div class="menu-item-price">Rs. 850</div></div>
+      <div class="menu-item"><div class="menu-item-name">Mocha</div><div class="menu-item-desc">Chocolate dreams in a cup</div><div class="menu-item-price">Rs. 800</div></div>
+      <div class="menu-item"><div class="menu-item-name">Cold Brew</div><div class="menu-item-desc">Slow-steeped for 12 hours</div><div class="menu-item-price">Rs. 750</div></div>
+      <div class="menu-item"><div class="menu-item-name">Hot Chocolate</div><div class="menu-item-desc">Warm, cozy, pure comfort</div><div class="menu-item-price">Rs. 700</div></div>
+    </div>
+    <div id="bakery" class="menu-panel">
+      <div class="menu-item"><div class="menu-item-name">Butter Croissant</div><div class="menu-item-desc">Flaky layers of golden perfection</div><div class="menu-item-price">Rs. 350</div></div>
+      <div class="menu-item"><div class="menu-item-name">Chocolate Muffin</div><div class="menu-item-desc">Moist, rich, freshly baked</div><div class="menu-item-price">Rs. 400</div></div>
+      <div class="menu-item"><div class="menu-item-name">Blueberry Cheesecake</div><div class="menu-item-desc">Creamy with a fruity burst</div><div class="menu-item-price">Rs. 850</div></div>
+      <div class="menu-item"><div class="menu-item-name">Chocolate Brownie</div><div class="menu-item-desc">Dense, fudgy, seriously good</div><div class="menu-item-price">Rs. 500</div></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;">
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order Now</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="background: var(--cream);">
+  <div class="text-center fade-in">
+    <div class="section-tag">Moments at Brew Haven</div>
+    <div class="section-title">Our Gallery</div>
+    <div class="section-sub">A peek into the warmth, craft, and charm that makes every visit special.</div>
+  </div>
+  <div class="gallery-grid fade-in">
+    <div class="g-item g1">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=800&q=80" alt="Latte art">
+      <div class="g-overlay"><i class="ti ti-zoom-in g-overlay-icon"></i></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Espresso">
+      <div class="g-overlay"><i class="ti ti-zoom-in g-overlay-icon"></i></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1458454249946-f83bb2e025db?w=400&q=80" alt="Bakery">
+      <div class="g-overlay"><i class="ti ti-zoom-in g-overlay-icon"></i></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80" alt="Coffee beans">
+      <div class="g-overlay"><i class="ti ti-zoom-in g-overlay-icon"></i></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1464979681340-bdd28a61699e?w=400&q=80" alt="Café">
+      <div class="g-overlay"><i class="ti ti-zoom-in g-overlay-icon"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section style="background: #fff;">
+  <div class="text-center fade-in">
+    <div class="section-tag">Why choose us</div>
+    <div class="section-title">The Brew Haven Difference</div>
+    <div class="section-sub">Everything we do is crafted with care — for your comfort and your cup.</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card fade-in"><div class="why-icon">🫘</div><h3>Freshly Roasted Beans</h3><p>Small-batch roasting to lock in every note of flavor.</p></div>
+    <div class="why-card fade-in"><div class="why-icon">📶</div><h3>Free Wi-Fi</h3><p>Blazing-fast internet for digital nomads and remote workers.</p></div>
+    <div class="why-card fade-in"><div class="why-icon">🛋️</div><h3>Comfortable Seating</h3><p>Plush seats and quiet corners for every kind of visit.</p></div>
+    <div class="why-card fade-in"><div class="why-icon">👋</div><h3>Friendly Baristas</h3><p>We remember your order and greet you with a smile every time.</p></div>
+    <div class="why-card fade-in"><div class="why-icon">🥐</div><h3>Fresh Pastries Daily</h3><p>Baked fresh every morning — warm, golden, and delicious.</p></div>
+  </div>
+</section>
+
+<!-- HOURS + LOCATION -->
+<section style="background: var(--cream);">
+  <div class="text-center fade-in">
+    <div class="section-tag">Find us</div>
+    <div class="section-title">Hours & Location</div>
+  </div>
+  <div class="info-grid">
+    <div class="info-card fade-in">
+      <h3><i class="ti ti-clock" style="color:var(--gold)"></i> Opening Hours</h3>
+      <div class="info-row"><span>Monday – Friday</span><span>8:00 AM – 9:00 PM</span></div>
+      <div class="info-row"><span>Saturday</span><span>9:00 AM – 10:00 PM</span></div>
+      <div class="info-row"><span>Sunday</span><span>9:00 AM – 10:00 PM</span></div>
+      <div style="margin-top:1.2rem; padding:10px 14px; background:#fff8f0; border-radius:8px; border-left:3px solid var(--gold);">
+        <div style="font-size:13px; color:var(--text-mid);">Walk-ins welcome anytime — or book a table below!</div>
+      </div>
+    </div>
+    <div class="info-card fade-in">
+      <h3><i class="ti ti-map-pin" style="color:var(--gold)"></i> Location</h3>
+      <div class="info-row"><span>Address</span><span>123 Main Street</span></div>
+      <div class="info-row"><span>City</span><span>Karachi, Pakistan</span></div>
+      <div class="info-row"><span>Phone</span><span>+92 300 1234567</span></div>
+      <div class="info-row"><span>Email</span><span style="color:var(--gold); font-size:13px;">hello@brewhaven.com</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="text-center fade-in">
+    <div class="section-tag" style="color:var(--gold-light);">Get in touch</div>
+    <div class="section-title" style="color:var(--cream);">Book a Table</div>
+    <div class="section-sub" style="color:rgba(248,245,242,0.6);">Reserve your spot at Brew Haven — we'll have your favourite cup ready.</div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info fade-in">
+      <h3>Come visit us</h3>
+      <div class="contact-detail"><i class="ti ti-map-pin"></i>123 Main Street, Karachi, Pakistan</div>
+      <div class="contact-detail"><i class="ti ti-phone"></i>+92 300 1234567</div>
+      <div class="contact-detail"><i class="ti ti-mail"></i>hello@brewhaven.com</div>
+      <div class="contact-detail"><i class="ti ti-clock"></i>Mon–Fri: 8AM–9PM · Sat–Sun: 9AM–10PM</div>
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="café" style="width:100%; border-radius:14px; max-height:210px; object-fit:cover; margin-top:1.5rem;">
+    </div>
+    <div class="contact-form-wrap fade-in">
+      <div style="font-size:16px; font-weight:700; color:#fff; margin-bottom:1.4rem;">Make a reservation</div>
+      <div class="form-group"><label class="form-label">Your name</label><input type="text" id="f-name" placeholder="e.g. Ahmed Khan"></div>
+      <div class="form-group"><label class="form-label">Phone number</label><input type="tel" id="f-phone" placeholder="+92 300 0000000"></div>
+      <div class="form-group"><label class="form-label">Date</label><input type="date" id="f-date"></div>
+      <div class="form-group"><label class="form-label">Special requests</label><textarea id="f-msg" placeholder="Window seat, birthday surprise, etc."></textarea></div>
+      <button class="form-submit" onclick="submitForm()">Book My Table ✓</button>
+      <div id="form-success"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>☕ Brew Haven Coffee</strong><br>
+  123 Main Street, Karachi, Pakistan<br>
+  +92 300 1234567 · hello@brewhaven.com<br>
+  <span style="font-size:12px; opacity:0.6;">Made with love for every cup · © 2025 Brew Haven Coffee</span>
+</footer>
+
+<script>
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tab).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const msg = document.getElementById('form-success');
+    if (!name || !phone) {
+      msg.style.color = '#ffaaaa';
+      msg.textContent = 'Please fill in your name and phone number.';
+      msg.style.display = 'block';
+      return;
+    }
+    msg.style.color = 'var(--gold)';
+    msg.textContent = '🎉 Table booked! See you soon, ' + name + '!';
+    msg.style.display = 'block';
+    document.getElementById('f-name').value = '';
+    document.getElementById('f-phone').value = '';
+    document.getElementById('f-date').value = '';
+    document.getElementById('f-msg').value = '';
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
